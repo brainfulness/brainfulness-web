@@ -93,18 +93,32 @@
 
     .nav-links a:hover { color: var(--black); }
 
+    .nav-links a.is-current { font-weight: 600; color: var(--black); }
+
+    .nav-links a.nav-contact { color: var(--gray-500); }
+
     /* HERO */
     .hero {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: center;
-      padding: 120px 24px 80px;
+      padding: 120px 24px 72px;
       background: var(--white);
       position: relative;
       overflow: hidden;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 940px;
     }
 
     .hero::before {
@@ -118,13 +132,27 @@
       pointer-events: none;
     }
 
-    .hero-eyebrow {
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
+    /* eyebrow pill: the one thing that is available today */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 17px 7px 14px;
+      border-radius: 980px;
+      border: 1px solid rgba(123,94,167,0.22);
+      background: rgba(255,255,255,0.72);
+      box-shadow: 0 1px 2px rgba(13,8,32,0.04);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gray-500);
-      margin-bottom: 24px;
+      color: var(--gray-800);
+      margin-bottom: 28px;
+    }
+    .eyebrow .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gradient);
+      flex: none;
     }
 
     .hero h1 {
@@ -134,7 +162,7 @@
       line-height: 1.0;
       color: var(--black);
       max-width: 900px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .hero h1 em {
@@ -145,22 +173,69 @@
       background-clip: text;
     }
 
-    .hero-desc {
-      font-size: clamp(18px, 2.5vw, 22px);
+    .lead {
+      font-size: clamp(17px, 2.2vw, 21px);
       font-weight: 300;
       color: var(--gray-500);
-      max-width: 560px;
+      max-width: 640px;
       line-height: 1.5;
-      margin-bottom: 48px;
+      letter-spacing: -0.1px;
+      text-wrap: balance;
       text-align: center;
     }
 
-    .hero-ctas {
+    .meta {
+      margin-top: 14px;
       display: flex;
-      gap: 16px;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: baseline;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--gray-500);
+      letter-spacing: 0.005em;
     }
+    .meta .dot { color: #c2c2c9; padding: 0 9px; }
+
+    /* CTAs: one loud, one quiet */
+    .ctas {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 36px;
+    }
+    .hero .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 17px 34px;
+      border-radius: 980px;
+      background: var(--gradient);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(123,94,167,0.26);
+      border: none;
+    }
+    .hero .btn-primary svg { flex: none; }
+    .link-quiet {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--gray-500);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color var(--transition), border-bottom-color var(--transition);
+    }
+    .link-quiet:hover { color: var(--black); border-bottom-color: var(--gray-200); }
+    .link-quiet svg { opacity: 0.75; }
 
     .btn {
       display: inline-flex;
@@ -196,6 +271,63 @@
       transform: translateY(-1px);
     }
 
+    /* credibility strip */
+    .cred {
+      margin-top: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .cred-person {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 22px;
+      text-align: left;
+    }
+    .cred-person img {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 12%;
+      background: linear-gradient(135deg, rgba(79,142,247,0.14) 0%, rgba(200,80,192,0.14) 100%);
+      border: 1px solid var(--gray-200);
+      flex: none;
+    }
+    .cred-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gray-800);
+      line-height: 1.3;
+      letter-spacing: -0.1px;
+    }
+    .cred-role {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--gray-500);
+      line-height: 1.35;
+    }
+    .cred-div {
+      width: 1px; height: 30px;
+      background: var(--gray-200);
+      flex: none;
+    }
+    .cred-note {
+      margin-top: 18px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9a9aa0;
+      text-align: center;
+    }
+    .cred-note b { font-weight: 600; color: var(--gray-500); }
+    .cred-note .sep { font-style: normal; padding: 0 8px; color: #c9c9d0; }
+
     .hero-stats {
       display: flex; align-items: center; gap: 24px;
       margin-top: 40px; margin-bottom: 8px;
@@ -218,6 +350,7 @@
 
     .hero-scroll-hint {
       display: flex; flex-direction: column; align-items: center; gap: 8px;
+      margin-top: 40px;
       text-decoration: none;
       animation: float 2.5s ease-in-out infinite;
     }
@@ -576,22 +709,25 @@
     /* HERO MÉTRICAS */
     .hero-metricas {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
       gap: 0;
       background: linear-gradient(135deg, #0d0820 0%, #1a0e35 50%, #0d1525 100%);
       border-radius: 20px;
-      padding: 28px 40px;
-      margin-top: 40px;
+      padding: 26px 34px;
+      margin-top: 38px;
       width: 100%;
-      max-width: 760px;
+      max-width: 880px;
       flex-wrap: wrap;
+      box-shadow: 0 18px 40px -22px rgba(13,8,32,0.45);
     }
     .hero-metrica-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0 28px;
+      justify-content: flex-start;
+      flex: 1;
+      padding: 0 18px;
     }
     .hero-metrica-num {
       font-size: clamp(24px, 3.5vw, 38px);
@@ -602,19 +738,24 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
       line-height: 1;
+      white-space: nowrap;
     }
     .hero-metrica-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: rgba(255,255,255,0.5);
-      margin-top: 6px;
+      margin-top: 8px;
+      text-align: center;
+      line-height: 1.4;
     }
     .hero-metrica-div {
       width: 1px;
-      height: 40px;
+      height: 38px;
       background: rgba(255,255,255,0.12);
+      flex: none;
+      align-self: center;
     }
     @media (max-width: 600px) {
       .hero-metrica-div { display: none; }
@@ -1418,8 +1559,9 @@
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
-      nav { padding: 0 24px; }
-      .nav-links { display: none; }
+      nav { padding: 0 20px; }
+      .nav-links { gap: 20px; }
+      .nav-links li:not(.keep) { display: none; }
       .nosotros-grid { grid-template-columns: 1fr; }
       .substack-inner { grid-template-columns: 1fr; gap: 40px; }
       .footer-inner { grid-template-columns: 1fr; gap: 40px; }
@@ -1427,10 +1569,31 @@
       section { padding: 60px 20px; }
 
       /* Hero mobile */
-      .hero { padding: 100px 20px 60px; }
-      .hero-title { font-size: clamp(36px, 10vw, 56px); }
-      .hero-metricas { padding: 20px 16px; gap: 8px; flex-wrap: wrap; }
-      .hero-metrica-item { padding: 0 12px; }
+      .hero { padding: 96px 22px 56px; }
+      .hero h1 { letter-spacing: -1.6px; margin-bottom: 20px; }
+      .eyebrow { margin-bottom: 22px; font-size: 10.5px; padding: 6px 14px 6px 11px; letter-spacing: 0.09em; }
+      .lead { font-size: 16.5px; }
+      .meta { font-size: 12.5px; flex-direction: column; gap: 1px; }
+      .meta .dot { display: none; }
+      .ctas { gap: 16px; margin-top: 30px; flex-direction: column; width: 100%; }
+      .hero .btn-primary { width: 100%; justify-content: center; padding: 16px 24px; font-size: 15.5px; }
+      .cred { margin-top: 34px; flex-direction: column; gap: 14px; }
+      .cred-person { padding: 0; }
+      .cred-div { display: none; }
+      .cred-note { margin-top: 16px; font-size: 9.5px; letter-spacing: 0.08em; line-height: 1.6; }
+      .cred-note .sep { display: none; }
+      .cred-note .cred-list { display: block; margin-top: 6px; }
+      .hero-metricas {
+        margin-top: 30px;
+        padding: 22px 12px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 8px;
+        border-radius: 18px;
+      }
+      .hero-metrica-item { padding: 0 8px; }
+      .hero-metrica-num { font-size: 25px; }
+      .hero-metrica-label { font-size: 9.5px; margin-top: 7px; }
       .hero-metrica-div { display: none; }
 
       /* Nosotros mobile */
@@ -1489,9 +1652,352 @@
     }
     /* Extra small (iPhone SE) */
     @media (max-width: 390px) {
-      .hero-title { font-size: 32px; }
-      .hero-metricas { padding: 16px 12px; }
+      .hero h1 { font-size: 32px; }
+      .hero-metricas { padding: 18px 10px; gap: 24px 6px; }
       .hero-metrica-num { font-size: 22px; }
+    }
+  
+    @media (max-width: 768px) { .hero { min-height: auto; height: auto; overflow: visible; } }
+
+    /* ===== FORMULARIO DE CONFERENCIAS (Netlify Forms) ===== */
+    .conf-form-band {
+      position: relative;
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 264px;
+      background: linear-gradient(135deg, rgba(79,142,247,0.10) 0%, rgba(200,80,192,0.07) 52%, rgba(123,94,167,0.11) 100%);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .conf-form-band::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(79,142,247,0) 0%, rgba(79,142,247,0.65) 28%, rgba(200,80,192,0.65) 72%, rgba(123,94,167,0) 100%);
+    }
+
+    .conf-form-main {
+      padding: 48px 48px 44px;
+      min-width: 0;
+    }
+
+    .conf-form-eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+      margin-bottom: 14px;
+    }
+
+    .conf-form-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .conf-form-lead {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.55);
+      max-width: 545px;
+      margin-bottom: 32px;
+    }
+
+    /* línea de precio: lista para usarse cuando se decida publicarla (hoy comentada en el HTML) */
+    .conf-form-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 9px;
+      max-width: 470px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.58);
+      margin: -10px 0 30px;
+    }
+
+    .conf-price-seg { white-space: nowrap; }
+    .conf-price-lead { color: rgba(255,255,255,0.8); font-weight: 600; }
+    .conf-price-sep { color: rgba(255,255,255,0.25); }
+
+    .conf-form { display: block; }
+    .conf-form[hidden] { display: none; }
+
+    .conf-hp { display: none; }
+
+    .conf-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 20px;
+    }
+
+    .conf-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .conf-field--full { grid-column: 1 / -1; }
+
+    .conf-field label {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .conf-req { color: rgba(200,80,192,0.95); }
+    .conf-opt { font-weight: 400; color: rgba(255,255,255,0.35); }
+
+    .conf-field input,
+    .conf-field select,
+    .conf-field textarea {
+      width: 100%;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--white);
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 13px 15px;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .conf-field input { height: 48px; }
+
+    .conf-field textarea {
+      min-height: 118px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .conf-field input::placeholder,
+    .conf-field textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+    .conf-field input:hover,
+    .conf-field select:hover,
+    .conf-field textarea:hover { border-color: rgba(255,255,255,0.24); }
+
+    .conf-field input:focus,
+    .conf-field select:focus,
+    .conf-field textarea:focus {
+      border-color: rgba(79,142,247,0.85);
+      background: rgba(255,255,255,0.07);
+      box-shadow: 0 0 0 3px rgba(79,142,247,0.16);
+    }
+
+    .conf-select-wrap { position: relative; }
+
+    .conf-field select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      height: 48px;
+      padding-right: 44px;
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    .conf-field select option {
+      background: #16161f;
+      color: var(--white);
+    }
+
+    .conf-select-arrow {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: rgba(255,255,255,0.45);
+      pointer-events: none;
+    }
+
+    .conf-field input[type="date"] { color-scheme: dark; }
+    .conf-field input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) opacity(0.45);
+      cursor: pointer;
+    }
+
+    .conf-form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .conf-form-note {
+      font-size: 12px;
+      color: rgba(255,255,255,0.42);
+    }
+
+    .conf-form-note span { color: rgba(255,255,255,0.6); }
+
+    .conf-submit {
+      padding: 15px 30px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .conf-submit:disabled {
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+    }
+
+    .conf-form-error {
+      margin-top: 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #ff9b9b;
+    }
+
+    .conf-form-error[hidden] { display: none; }
+
+    .conf-form-success {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 28px 30px;
+      border-radius: 16px;
+      background: rgba(79,142,247,0.10);
+      border: 1px solid rgba(79,142,247,0.32);
+      outline: none;
+    }
+
+    .conf-form-success[hidden] { display: none; }
+
+    .conf-success-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .conf-form-success h4 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--white);
+    }
+
+    .conf-form-success p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.6);
+      max-width: 430px;
+    }
+
+    /* referencia de precio: solo dentro del mensaje de éxito */
+    .conf-form-success p.conf-success-price {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.5);
+      max-width: 440px;
+      margin-top: 4px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .conf-form-success p.conf-success-price strong {
+      font-weight: 600;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .conf-form-aside {
+      border-left: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.02);
+      padding: 48px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .conf-aside-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .conf-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      align-self: flex-start;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(255,255,255,0.22);
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .conf-wa:hover {
+      color: var(--white);
+      border-bottom-color: rgba(79,142,247,0.85);
+    }
+
+    .conf-wa svg { flex: none; opacity: 0.8; }
+
+    .conf-aside-note {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.45);
+    }
+
+    @media (max-width: 900px) {
+      .conf-form-band { grid-template-columns: 1fr; }
+      .conf-form-aside {
+        border-left: none;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        padding: 26px 24px 28px;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .conf-form-main { padding: 32px 22px 30px; }
+      .conf-form-title { letter-spacing: -0.5px; }
+      .conf-form-lead { font-size: 14.5px; margin-bottom: 26px; }
+      .conf-form-grid { grid-template-columns: 1fr; gap: 16px; }
+      .conf-field input,
+      .conf-field select,
+      .conf-field textarea { font-size: 16px; }
+      .conf-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 14px;
+        margin-top: 22px;
+      }
+      .conf-submit { width: 100%; justify-content: center; padding: 16px 24px; }
+      .conf-form-note { text-align: center; }
+      .conf-form-success { padding: 24px 22px; }
     }
   </style>
 </head>
@@ -1501,47 +2007,87 @@
   <nav>
     <a href="#" class="nav-logo">Brainfulness</a>
     <ul class="nav-links">
+      <li class="keep"><a href="#conferencias" class="is-current">Conferencias</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
-      <li><a href="#conferencias">Conferencias</a></li>
-      <li><a href="#cursos">Cursos</a></li>
       <li><a href="#podcast">Podcast</a></li>
       <li><a href="#articulos">Artículos</a></li>
-      <li><a href="#testimonios">Testimonios</a></li>
-      <li><a href="https://wa.me/573016601930" target="_blank">Contacto</a></li>
+      <li class="keep"><a href="https://wa.me/573016601930" class="nav-contact" target="_blank">Contacto</a></li>
     </ul>
   </nav>
 
   <!-- HERO -->
   <section class="hero">
-    <p class="hero-eyebrow">Educación · Investigación · Tecnología</p>
-    <h1>Ciencia para<br/><em>vivir mejor.</em></h1>
-    <p class="hero-desc">Podcast, conferencias, cursos y tecnología: todo lo que necesitas para cuidar tu mente y tu cuerpo.</p>
+    <div class="hero-inner">
+
+      <span class="eyebrow"><span class="dot"></span>Conferencias y talleres para empresas</span>
+
+      <h1>Ciencia para<br/><em>vivir mejor.</em></h1>
+
+      <p class="lead">Dos médicos traducen la neurociencia en algo que tu equipo puede usar.</p>
+
+      <p class="meta"><span>Para empresas, congresos y universidades</span><span class="dot">·</span><span>Presencial o virtual</span></p>
+
+      <div class="ctas">
+        <a class="btn btn-primary" href="#conferencias">
+          Ver conferencias y talleres
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10 H16 M10.5 4.5 L16 10 L10.5 15.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="link-quiet" href="#podcast">
+          Escuchar el podcast
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10 H16 M10.5 4.5 L16 10 L10.5 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="cred">
+        <div class="cred-person">
+          <img src="assets/lady.png" alt="Dra. Lady Ladino" style="object-position: 70% 10%;">
+          <div>
+            <span class="cred-name">Dra. Lady Ladino</span>
+            <span class="cred-role">Neuróloga clínica · Investigadora · Docente</span>
+          </div>
+        </div>
+        <div class="cred-div"></div>
+        <div class="cred-person">
+          <img src="assets/juan.png" alt="Dr. Juan Gómez Hoyos">
+          <div>
+            <span class="cred-name">Dr. Juan Gómez Hoyos</span>
+            <span class="cred-role">Cirujano ortopedista · Investigador · Docente</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="cred-note"><b>Credenciales</b><i class="sep">·</i><span class="cred-list">Cleveland Clinic · Baylor · RUSH · NHS · ISHA</span></p>
 
 
-    <div class="hero-metricas">
-      <div class="hero-metrica-item">
-        <span class="hero-metrica-num">+600K</span>
-        <span class="hero-metrica-label">Reproducciones</span>
+      <div class="hero-metricas">
+        <div class="hero-metrica-item">
+          <span class="hero-metrica-num">+12.000</span>
+          <span class="hero-metrica-label">Asistentes a conferencias</span>
+        </div>
+        <div class="hero-metrica-div"></div>
+        <div class="hero-metrica-item">
+          <span class="hero-metrica-num">+643 mil</span>
+          <span class="hero-metrica-label">Reproducciones y descargas</span>
+        </div>
+        <div class="hero-metrica-div"></div>
+        <div class="hero-metrica-item">
+          <span class="hero-metrica-num">83</span>
+          <span class="hero-metrica-label">Episodios</span>
+        </div>
+        <div class="hero-metrica-div"></div>
+        <div class="hero-metrica-item">
+          <span class="hero-metrica-num">108</span>
+          <span class="hero-metrica-label">Países</span>
+        </div>
       </div>
-      <div class="hero-metrica-div"></div>
-      <div class="hero-metrica-item">
-        <span class="hero-metrica-num">+60</span>
-        <span class="hero-metrica-label">Episodios</span>
-      </div>
-      <div class="hero-metrica-div"></div>
-      <div class="hero-metrica-item">
-        <span class="hero-metrica-num">108</span>
-        <span class="hero-metrica-label">Países</span>
-      </div>
-      <div class="hero-metrica-div"></div>
-      <div class="hero-metrica-item">
-        <span class="hero-metrica-num">+5.000</span>
-        <span class="hero-metrica-label">Asistentes a conferencias</span>
-      </div>
+
     </div>
 
-    <div style="width:100%; display:flex; justify-content:center; margin-top:24px;">
-    <a href="#nosotros" class="hero-scroll-hint">
+    <a href="#conferencias" class="hero-scroll-hint">
       <span class="hero-scroll-text">Descubre más</span>
       <div class="hero-scroll-arrow">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -1555,7 +2101,6 @@
         </svg>
       </div>
     </a>
-    </div>
   </section>
 
   <!-- QUIÉNES SOMOS -->
@@ -1729,19 +2274,112 @@
         </div>
       </div>
 
-      <div style="margin-top: 24px; text-align: center;">
-        <div class="contact-form-wrap" style="max-width: 680px; margin: 0 auto; text-align: center; padding: 36px 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
-          <div style="text-align: left; flex: 1; min-width: 240px;">
-            <h3 class="contact-title" style="font-size: 22px; margin-bottom: 8px;">¿Tu empresa necesita esto?</h3>
-            <p class="contact-sub" style="margin-bottom: 0; font-size: 14px;">Escríbenos y te respondemos en menos de 24 horas.</p>
-          </div>
-          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0;">
-            <a href="https://wa.me/573016601930?text=Hola%2C%20me%20interesa%20una%20conferencia%20de%20Brainfulness%20para%20mi%20empresa." target="_blank" class="btn btn-primary" style="white-space: nowrap;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-              WhatsApp Corporativo
-            </a>
+      <!-- ============ FORMULARIO DE CONSULTA — Netlify Forms (sin backend) ============ -->
+      <div class="conf-form-band" id="consulta">
+        <div class="conf-form-main">
+          <p class="conf-form-eyebrow">Hablemos de tu evento</p>
+          <h3 class="conf-form-title">Cuéntanos qué tienes en mente.</h3>
+          <p class="conf-form-lead">Con estos datos preparamos una propuesta a la medida: tema, formato, ciudad y duración. Te escribimos al correo que dejes aquí.</p>
+
+          <!-- ▼ PRECIO (PENDIENTE DE DECISIÓN): aquí va la línea de precio cuando se confirme.
+               No publicar hasta que esté aprobada. El estilo .conf-form-price ya está listo en el CSS.
+
+          <p class="conf-form-price">
+            <span class="conf-price-seg conf-price-lead">Desde $___ COP</span>
+            <span class="conf-price-sep" aria-hidden="true">·</span>
+            <span class="conf-price-seg">conferencia o taller</span>
+            <span class="conf-price-sep" aria-hidden="true">·</span>
+            <span class="conf-price-seg">desplazamiento fuera de Medellín aparte</span>
+          </p>
+
+          -->
+
+          <form class="conf-form" id="confForm" name="conferencias" method="POST" action="/"
+                netlify data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="conferencias" />
+
+            <!-- honeypot anti-spam: invisible para las personas -->
+            <p class="conf-hp" hidden>
+              <label for="conf-bot">No completar este campo</label>
+              <input id="conf-bot" name="bot-field" type="text" tabindex="-1" autocomplete="off" />
+            </p>
+
+            <div class="conf-form-grid">
+              <div class="conf-field">
+                <label for="conf-nombre">Nombre <span class="conf-req" aria-hidden="true">*</span></label>
+                <input id="conf-nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido" required />
+              </div>
+
+              <div class="conf-field">
+                <label for="conf-empresa">Empresa u organización <span class="conf-req" aria-hidden="true">*</span></label>
+                <input id="conf-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de la empresa" required />
+              </div>
+
+              <div class="conf-field">
+                <label for="conf-correo">Correo <span class="conf-req" aria-hidden="true">*</span></label>
+                <input id="conf-correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="nombre@empresa.com" required />
+              </div>
+
+              <div class="conf-field">
+                <label for="conf-whatsapp">WhatsApp <span class="conf-opt">(opcional)</span></label>
+                <input id="conf-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+57 300 000 0000" />
+              </div>
+
+              <div class="conf-field conf-field--full">
+                <label for="conf-tipo">Tipo de evento</label>
+                <div class="conf-select-wrap">
+                  <select id="conf-tipo" name="tipo_evento">
+                    <option value="">Selecciona una opción</option>
+                    <option value="Conferencia">Conferencia</option>
+                    <option value="Taller">Taller</option>
+                    <option value="Congreso">Congreso</option>
+                    <option value="Universidad">Universidad</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                  <svg class="conf-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+
+              <div class="conf-field">
+                <label for="conf-fecha">Fecha tentativa <span class="conf-opt">(opcional)</span></label>
+                <input id="conf-fecha" name="fecha_tentativa" type="date" />
+              </div>
+
+              <div class="conf-field">
+                <label for="conf-asistentes">Número aproximado de asistentes <span class="conf-opt">(opcional)</span></label>
+                <input id="conf-asistentes" name="asistentes" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 120" />
+              </div>
+
+              <div class="conf-field conf-field--full">
+                <label for="conf-mensaje">Cuéntanos qué necesitas <span class="conf-opt">(opcional)</span></label>
+                <textarea id="conf-mensaje" name="mensaje" rows="4" placeholder="Tema que te interesa, ciudad, si es presencial o virtual, contexto del equipo..."></textarea>
+              </div>
+            </div>
+
+            <div class="conf-form-actions">
+              <p class="conf-form-note">Los campos con <span aria-hidden="true">*</span> son obligatorios.</p>
+              <button type="submit" class="btn btn-primary conf-submit">Enviar consulta</button>
+            </div>
+
+            <p class="conf-form-error" id="confError" role="alert" hidden>No pudimos enviar el formulario. Intenta de nuevo o escríbenos por WhatsApp.</p>
+          </form>
+
+          <div class="conf-form-success" id="confSuccess" role="status" aria-live="polite" tabindex="-1" hidden>
+            <span class="conf-success-icon" aria-hidden="true">✓</span>
+            <h4>Consulta enviada.</h4>
+            <p>Gracias. Te escribiremos con el detalle.</p>
+            <p class="conf-success-price">Como referencia, una conferencia o taller inicia en <strong>$5.000.000 COP</strong> + viáticos cuando es por fuera de la ciudad de Medellín.</p>
           </div>
         </div>
+
+        <aside class="conf-form-aside" aria-label="Escribir por WhatsApp">
+          <p class="conf-aside-label">Escribir directo</p>
+          <a class="conf-wa" href="https://wa.me/573016601930?text=Hola%2C%20me%20interesa%20una%20conferencia%20de%20Brainfulness%20para%20mi%20empresa." target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            WhatsApp
+          </a>
+          <p class="conf-aside-note">Si prefieres no llenar el formulario, escríbenos por WhatsApp y hablamos del evento por ahí.</p>
+        </aside>
       </div>
 
     </div>
@@ -1862,7 +2500,7 @@
     <div class="container">
       <p class="section-label">Podcast</p>
       <h2 class="section-title">Ciencia que te acompaña<br/>en todo momento.</h2>
-      <p class="section-sub">Neurociencia real, historias que no olvidarás y herramientas concretas. Más de 60 episodios disponibles en todas las plataformas.</p>
+      <p class="section-sub">Neurociencia real, historias que no olvidarás y herramientas concretas. 83 episodios disponibles en todas las plataformas.</p>
 
       <div class="podcast-platforms">
         <a href="https://open.spotify.com/show/0WYfp9qzi5o4Ssf7PoD3We" target="_blank" class="platform-card">
@@ -2104,44 +2742,6 @@
   </footer>
 
   <script>
-    // YOUTUBE API — últimos episodios (canal completo, sin Shorts)
-    const YT_KEY = 'AIzaSyBFtGotFObY4xMDZP7DpOSZMvCgUPG4TqI';
-    const YT_CHANNEL = 'UCcfbOA_OaFR2GKaGiNBLTkA'; // @brainfulness channel ID
-
-    async function loadLatestEpisodes() {
-      const grid = document.getElementById('videosGrid');
-      try {
-        // Traer más videos para poder filtrar Shorts después
-        const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${YT_CHANNEL}&maxResults=10&order=date&type=video&videoDuration=medium&key=${YT_KEY}`;
-        const searchRes = await fetch(searchUrl);
-        const searchData = await searchRes.json();
-
-        if (!searchData.items || searchData.items.length === 0) throw new Error('sin resultados');
-
-        // Tomar solo los primeros 3
-        const videos = searchData.items.slice(0, 3);
-
-        grid.innerHTML = videos.map(item => {
-          const videoId = item.id.videoId;
-          return `<div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/${videoId}?enablejsapi=1"
-              title="${item.snippet.title}"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen></iframe>
-          </div>`;
-        }).join('');
-
-      } catch(e) {
-        // fallback a videos fijos si falla la API
-        grid.innerHTML = `
-          <div class="video-wrap"><iframe src="https://www.youtube.com/embed/rXRCKDqBnkg?enablejsapi=1" frameborder="0" allowfullscreen></iframe></div>
-          <div class="video-wrap"><iframe src="https://www.youtube.com/embed/Xav-KE8WZFQ?enablejsapi=1" frameborder="0" allowfullscreen></iframe></div>
-          <div class="video-wrap"><iframe src="https://www.youtube.com/embed/qDbUudNQyM4?enablejsapi=1" frameborder="0" allowfullscreen></iframe></div>`;
-      }
-    }
-
-    loadLatestEpisodes();
 
     // Pausar otros videos cuando uno recibe clic
     document.addEventListener('click', function(e) {
@@ -2156,34 +2756,37 @@
       });
     });
 
-    // NEWSLETTER SUBSTACK
-    function handleSubSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('subEmail').value;
-      document.getElementById('subForm').style.display = 'none';
-      document.getElementById('subSuccess').style.display = 'block';
-      setTimeout(() => {
-        window.open(`https://brainfulness.substack.com/subscribe?email=${encodeURIComponent(email)}`, '_blank');
-      }, 1200);
-    }
+    // FORMULARIO DE CONFERENCIAS (Netlify Forms, envío sin recargar la página)
+    const confForm = document.getElementById('confForm');
+    if (confForm) {
+      const confSuccess = document.getElementById('confSuccess');
+      const confError = document.getElementById('confError');
+      const confBtn = confForm.querySelector('button[type="submit"]');
+      const confBtnLabel = confBtn ? confBtn.textContent : 'Enviar consulta';
 
-    const form = document.getElementById('contactForm');
-    if (form) {
-      form.addEventListener('submit', async function(e) {
+      confForm.addEventListener('submit', async function (e) {
         e.preventDefault();
-        const data = new FormData(form);
+        if (confError) confError.hidden = true;
+        if (confBtn) { confBtn.disabled = true; confBtn.textContent = 'Enviando…'; }
+
+        const payload = new URLSearchParams(new FormData(confForm)).toString();
+
         try {
-          const res = await fetch(form.action, {
+          const res = await fetch('/', {
             method: 'POST',
-            body: data,
-            headers: { 'Accept': 'application/json' }
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: payload
           });
-          if (res.ok) {
-            form.style.display = 'none';
-            document.getElementById('formSuccess').style.display = 'block';
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          confForm.hidden = true;
+          if (confSuccess) {
+            confSuccess.hidden = false;
+            confSuccess.focus();
           }
-        } catch(err) {
-          alert('Error al enviar. Por favor escríbenos a brainfulnesspodcast@gmail.com');
+        } catch (err) {
+          if (confBtn) { confBtn.disabled = false; confBtn.textContent = confBtnLabel; }
+          if (confError) confError.hidden = false;
         }
       });
     }
